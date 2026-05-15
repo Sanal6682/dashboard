@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Crypto Dashboard (No JavaScript)</title>
+
+    <!-- Auto-refresh page every 10 seconds -->
+    <meta http-equiv="refresh" content="10">
+
+    <style>
+        body { 
+            font-family: Arial; 
+            background: #f4f4f4; 
+            padding: 20px; 
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { padding: 10px; border-bottom: 1px solid #ddd; }
+        .green { color: green; }
+        .red { color: red; }
+    </style>
+</head>
+<body>
+
+<h1>📊 Live Crypto Dashboard (No JavaScript)</h1>
+<p>Auto-refreshing every 10 seconds…</p>
+
+<div class="card">
+    <h2>Global Market Overview</h2>
+
+    <p><strong>Market Cap:</strong> ${{ "{:,.0f}".format(market_cap) }}</p>
+    <p><strong>24h Volume:</strong> ${{ "{:,.0f}".format(volume_24h) }}</p>
+
+    {% if market_cap_change >= 0 %}
+        <p><strong>Market Cap Change (24h):</strong> 
+            <span class="green">{{ "%.2f" % market_cap_change }}%</span>
+        </p>
+    {% else %}
+        <p><strong>Market Cap Change (24h):</strong> 
+            <span class="red">{{ "%.2f" % market_cap_change }}%</span>
+        </p>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h2>Top Cryptocurrencies</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Coin</th>
+                <th>Price</th>
+                <th>24h Change</th>
+                <th>Market Cap</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for c in coins %}
+                <tr>
+                    <td>{{ c.name }} ({{ c.symbol.upper() }})</td>
+                    <td>${{ "{:,.2f}".format(c.current_price) }}</td>
+
+                    {% if c.price_change_percentage_24h >= 0 %}
+                        <td class="green">{{ "%.2f" % c.price_change_percentage_24h }}%</td>
+                    {% else %}
+                        <td class="red">{{ "%.2f" % c.price_change_percentage_24h }}%</td>
+                    {% endif %}
+
+                    <td>${{ "{:,.0f}".format(c.market_cap) }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>
